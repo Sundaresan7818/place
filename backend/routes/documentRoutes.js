@@ -59,14 +59,15 @@ router.post(
         return res.status(400).json({ message: "Select a valid document" });
       }
 
-      const document = await Document.create({
-        title: req.body.title,
-        description: req.body.description,
-        fileName: req.file.originalname,
-        filePath: req.file.filename,
-        uploadedBy: req.user._id,
-      });
-
+   const document = await Document.create({
+  title: req.body.title,
+  description: req.body.description,
+  fileName: req.file.originalname,
+  filePath: req.file.filename,
+  fileType: req.file.mimetype,
+  fileSize: req.file.size,
+  uploadedBy: req.user._id,
+});
       res.status(201).json(document);
     } catch (error) {
       if (req.file && fs.existsSync(req.file.path)) {
